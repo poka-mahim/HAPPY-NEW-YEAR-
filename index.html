@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сюрприз для тебя ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&family=Hind+Siliguri:wght@400;600&family=Montserrat:wght@900&family=Caveat:wght@700&family=Galada&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Hind Siliguri',sans-serif;background:#fdf7fa;color:#2b1225;text-align:center;overflow-x:hidden}
@@ -72,7 +72,7 @@ s{position:fixed;top:-14px;width:8px;height:13px;z-index:25;pointer-events:none;
 #login{position:fixed;inset:0;z-index:40;background:#1b0b18f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1b0b18;color:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px}
 
-.edit{padding-bottom:170px}
+.edit{padding-bottom:240px}
 .edit [data-t]{outline:2px dashed #e89a00;min-width:50px;min-height:1.3em;cursor:text}
 .edit [data-img]{cursor:pointer}
 .edit [data-img]::after{content:'＋';position:absolute;top:50%;left:50%;translate:-50% -50%;width:42px;height:42px;border-radius:50%;background:#f4c35a;color:#000;text-shadow:none;font:600 26px/42px sans-serif;text-align:center;z-index:2}
@@ -125,6 +125,69 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 @keyframes gold{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.sn{display:none}.big,#openBtn::after{animation:none}}
 </style>
+<style>
+/* ভিডিওর ডিজাইন */
+#langs{right:8px;padding:3px 8px;font-size:11px;line-height:16px;border-radius:12px;background:#0008;color:#fff}
+#gate i{background:#141a3b}
+#hero{background:#1a1c3a;padding-bottom:130px}
+#hero .bg{opacity:.55}
+#hero .big{font-family:'Montserrat',sans-serif;font-weight:900;font-size:min(30vw,190px);background:none;color:#fff;animation:none;filter:drop-shadow(0 6px 18px #0008)}
+.go #hero .big{animation:pop 1.2s .8s both}
+body:not(.edit) #hero h1,.edit #bal{display:none}
+#bal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font:900 clamp(30px,9vw,72px) 'Montserrat','Hind Siliguri',sans-serif}
+#bal span{display:flex}
+#bal b{text-shadow:0 2px #dfe3ff,0 5px #939bd0,0 10px 18px #0008;animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -6px;rotate:-12deg}to{translate:0 8px;rotate:12deg}}
+#hero .player{position:absolute;bottom:40px;width:min(300px,86vw);border-radius:14px;padding:8px 10px;background:#000a;text-align:left;font-size:14px}
+.player::before{content:'🎆';font-size:28px}
+.player span{flex:1;order:1}
+.player span::after{content:'NEW YEAR PLAYLIST';display:block;font-size:9px;opacity:.6}
+#play{order:2;background:#fff;border-radius:50%;width:34px;height:34px;padding:0;font-size:12px}
+#reel,#idc{background:#fdfdfc;color:#3b322e}
+.f{box-shadow:0 3px 8px #0004}
+#wall{background:#dad8d5}
+#polas{max-width:860px;gap:26px 16px}
+@media(min-width:700px){#polas{grid-template-columns:repeat(3,1fr)}}
+.pola{border-radius:4px;box-shadow:0 10px 20px #0003;rotate:-7deg}
+.pola:nth-child(even){rotate:6deg;margin-top:28px}
+.pola:nth-child(3n){rotate:-2deg;margin-top:12px}
+.pola::before{content:'❤';color:#ff2e74;font-size:28px;top:-18px;right:-6px}
+.pola figcaption{font:700 22px 'Caveat','Galada',cursive;color:#222;padding-top:4px}
+#mag,#mem{background:#efedea;color:#3b322e}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:96px;gap:6px;width:min(420px,92vw)}
+.mosaic i:nth-child(1),.mosaic i:nth-child(6){grid-column:span 2}
+.mosaic i:nth-child(3){grid-row:span 2}
+.mosaic i,.torn,.ava{display:block}
+#mem h2{font-size:34px}
+.tall{border:12px solid #6b6766;border-bottom-width:60px;border-radius:24px}
+.tall::before{content:'⏮\2003⏸\2003⏭';position:absolute;left:0;right:0;bottom:-42px;color:#fff;font-size:18px}
+.drip{display:flex;justify-content:space-around;align-items:flex-start;width:min(220px,68vw);margin-top:-23px}
+.drip b{width:24px;height:18px;background:#6b6766;border-radius:0 0 14px 14px}
+.drip b:nth-child(2){height:48px}.drip b:nth-child(4){height:32px}
+#wish{background:#f8f5f0;color:#4a3d38}
+#wish::before{content:'♥ С наилучшими пожеланиями ♥';font:700 26px 'Caveat','Galada',cursive;color:#b0765f}
+html[lang=bn] #wish::before{content:'♥ অনেক অনেক শুভকামনা ♥'}
+#wish h1{font-size:clamp(44px,12vw,96px)}
+.torn{width:110vw;height:140px;flex:none;clip-path:polygon(0 18%,8% 4%,17% 15%,29% 2%,40% 16%,51% 5%,63% 14%,75% 3%,86% 15%,100% 4%,100% 82%,90% 96%,79% 84%,66% 98%,55% 85%,43% 96%,31% 83%,19% 97%,9% 85%,0 95%)}
+#idc{justify-content:flex-start;padding-top:0}
+.lan{display:flex;flex-direction:column;align-items:center}
+.lan u{background:#151515;width:140px;height:250px}
+.card{position:relative;text-align:left;color:#6b5a35;background:#f4eedc repeating-radial-gradient(circle at 100% 100%,#0000 0 15px,#b9a56f44 16px 17px)}
+.card::before{content:'';position:absolute;top:-18px;left:calc(50% - 10px);width:20px;height:28px;border-radius:5px;background:#999}
+#chat{background:radial-gradient(circle at 85% 65%,#d6abd9aa,#0000 55%),linear-gradient(100deg,#b52a48,#35469b)}
+.phone{height:600px;border-radius:46px;padding:12px 12px 16px;box-shadow:0 30px 60px #0007}
+.phone::before{content:'';flex:none;align-self:center;width:90px;height:24px;border-radius:20px;background:#000}
+.hd{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #fff2}
+.ava{flex:none;width:38px;height:38px;border-radius:50%}
+.st{display:block;font-size:11px;opacity:.6}
+.st::after{content:'iMessage · в сети'}
+html[lang=bn] .st::after{content:'iMessage · অনলাইন'}
+.input{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 5px 5px 14px;border-radius:24px;background:#ffffff14;font-size:12px}
+.input span{flex:1}
+.input::after{content:'➤';width:30px;height:30px;flex:none;border-radius:50%;background:#ffa04a;display:grid;place-items:center}
+.edit .input{display:none}
+@media(prefers-reduced-motion:reduce){#bal b{animation:none}}
+</style>
 </head>
 <body>
 
@@ -137,10 +200,11 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
   <div id="cd"></div>
   <button id="openBtn" hidden>🎁 Открыть подарок</button>
 </div>
-<div id="langs"><button data-l="ru">Русский</button><button data-l="bn">বাংলা</button></div>
+<button type="button" id="langs" aria-label="ভাষা বদলান">বাং</button>
 
 <section id="hero">
   <div class="bg" data-img="hero"></div>
+  <div id="bal"></div>
   <div class="big serif" data-t="num"></div>
   <h1 data-t="title"></h1>
   <h2 data-t="name"></h2>
@@ -160,11 +224,13 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 
 <section id="mag">
   <div class="cover rv" data-img="mag"><b class="serif" data-t="magName"></b><span data-t="magLine"></span></div>
+  <div class="mosaic"><i data-img="p1"></i><i data-img="p2"></i><i data-img="p3"></i><i data-img="p4"></i><i data-img="p5"></i><i data-img="p6"></i></div>
 </section>
 
 <section id="mem">
   <h2 data-t="memTitle"></h2>
   <div class="tall rv" data-img="about"></div>
+  <div class="drip"><b></b><b></b><b></b><b></b><b></b></div>
   <p class="rv" data-t="about"></p>
   <div class="grid" id="mems"></div>
 </section>
@@ -173,6 +239,7 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 
 <section id="wish">
   <h1 data-t="wishTitle"></h1>
+  <div class="torn" data-img="sun"></div>
   <p class="rv" data-t="wish"></p>
 </section>
 
@@ -184,9 +251,10 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 
 <section id="chat">
   <div class="phone rv" id="phone">
-    <b>💌 <span data-t="name"></span></b>
+    <div class="hd"><i class="ava" data-img="card"></i><div><b data-t="name"></b> ❤️<small class="st"></small></div></div>
     <div id="msgs"></div>
     <div id="raw" data-t="chat"></div>
+    <div class="input"><span id="typing"></span></div>
   </div>
 </section>
 
@@ -202,9 +270,12 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 </form>
 
 <div id="bar" hidden>
+  <b id="curLink" style="width:100%"></b>
   <label>খোলার সময় (মস্কো) <input type="datetime-local" id="target"></label>
   <button id="songBtn">🎵 গান দিন</button>
   <button id="save">💾 Save</button>
+  <button id="newBtn">➕ নতুন লিঙ্ক</button>
+  <button id="linkBtn">🔗 লিঙ্ক কপি</button>
   <button id="exit">বের হোন</button>
 </div>
 <input type="file" id="file" hidden>
@@ -213,6 +284,9 @@ body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
 <script>
+// ?p=... থাকলে সেই লিঙ্কের আলাদা ছবি-লেখা দেখাবে
+let pid = new URLSearchParams(location.search).get('p') || '';
+if (!/^[a-z0-9-]+$/.test(pid)) pid = '';
 const ADMIN_EMAIL = 'mdmahimmadbor016618@gmail.com';
 let db, auth, ref;
 try {
@@ -225,7 +299,7 @@ firebase.initializeApp({
   messagingSenderId: "39454146167",
   appId: "1:39454146167:web:982f84af13e734f2f65072"
 });
-db = firebase.database(); ref = db.ref('site'); auth = firebase.auth();
+db = firebase.database(); ref = db.ref(pid ? 'site/p/' + pid : 'site'); auth = firebase.auth();
 auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
 } catch (e) { console.warn('Firebase load failed', e); }
 
@@ -253,7 +327,36 @@ const ru = {...bn,
 for (let i = 1; i <= 6; i++) { bn['c'+i] = 'মুহূর্ত ' + i; bn['n'+i] = 'এই ছবি নিয়ে একটা নোট।'; ru['c'+i] = 'Момент ' + i; ru['n'+i] = 'Заметка об этом фото.'; }
 for (let i = 1; i <= 4; i++) { bn['mc'+i] = 'স্মৃতি ' + i; ru['mc'+i] = 'Воспоминание ' + i; }
 let L = 'ru';
-const txt = k => data.t[k] ?? (L === 'ru' ? ru : bn)[k] ?? '';
+// বাংলা লেখা রাশিয়ানে (বা উল্টো) অটো অনুবাদ; ডেটাবেজের লেখা বদলায় না
+const cache = new Map();
+async function translate(s, to) {
+  const q = encodeURIComponent(s);
+  try {
+    const j = await (await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${to}&dt=t&q=${q}`)).json();
+    return j[0].map(x => x[0]).join('');
+  } catch (e) {
+    const j = await (await fetch(`https://api.mymemory.translated.net/get?q=${q}&langpair=${to === 'ru' ? 'bn|ru' : 'ru|bn'}`)).json();
+    if (j.responseStatus != 200) throw e;
+    return j.responseData.translatedText;
+  }
+}
+const txt = k => {
+  const raw = data.t[k];
+  if (raw == null) return (L === 'ru' ? ru : bn)[k] ?? '';
+  const other = L === 'ru' ? /[\u0980-\u09FF]/ : /[\u0400-\u04FF]/;
+  if (editing || !other.test(raw)) return raw;
+  const id = L + '|' + raw, to = L;
+  if (!cache.has(id)) {
+    cache.set(id, raw);
+    Promise.all(raw.split('\n').map(x => x.trim() ? translate(x, to) : x)).then(a => {
+      cache.set(id, a.join('\n'));
+      if (editing) return;
+      apply(); tick();
+      if (k === 'chat') restartChat();
+    }).catch(() => setTimeout(() => cache.delete(id), 15000));
+  }
+  return cache.get(id);
+};
 
 fill(polas, 6, i => `<figure class="pola rv" data-i="${i}"><div class="ph" data-img="p${i}"></div><figcaption data-t="c${i}"></figcaption><p class="note" data-t="n${i}"></p></figure>`);
 fill(mems, 4, i => `<div class="rv"><div class="ph" data-img="m${i}"></div><small data-t="mc${i}"></small></div>`);
@@ -268,20 +371,22 @@ function apply() {
   $$('[data-img]').forEach(e => { const u = data.img[e.dataset.img]; e.style.backgroundImage = u ? `url("${u}")` : ''; });
   target.value = txt('target').slice(0, 16);
   gateTitle.textContent = txt('gate'); openBtn.textContent = txt('btn');
+  curLink.textContent = 'এডিট করছেন: ' + (pid ? txt('name') + '-এর লিঙ্ক' : 'মূল পেজ');
   document.title = txt('tab'); document.documentElement.lang = L;
-  $$('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  langs.textContent = L === 'ru' ? 'বাং' : 'RU'; balloons();
   if (data.img.audio && data.img.audio !== song) au.src = song = data.img.audio;
 }
 apply();
 
 if (ref) {
-  ref.on('value', s => {
-    loaded = true;
+  const got = {};
+  [['ny', 't'], ['img', 'img']].forEach(([key, g]) => ref.child(key).on('value', s => {
+    got[g] = true;
+    loaded = !!(got.t && got.img);
     if (editing) return;
-    const v = s.val() || {};
-    data = {t:{...v.ny}, img:{...v.img}};
+    data[g] = {...s.val()};
     apply();
-  }, () => loaded = true);
+  }, () => loaded = true));
   db.ref('.info/serverTimeOffset').on('value', s => offset = s.val() || 0);
 } else loaded = true;
 setTimeout(() => loaded = true, 6000);
@@ -333,7 +438,7 @@ openBtn.onclick = () => {
   document.body.classList.add('go');
   document.body.style.overflow = '';
   au.play().catch(() => {});
-  party();
+  party(); countUp();
 };
 play.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
 au.onplay = () => play.textContent = '❚❚';
@@ -343,15 +448,48 @@ let chatRun = 0;
 function chat() {
   if (chatted || editing) return;
   chatted = true;
-  const run = ++chatRun;
-  txt('chat').split('\n').filter(x => x.trim()).forEach((m, i) => setTimeout(() => {
-    if (run !== chatRun) return;
-    const p = document.createElement('p');
-    p.textContent = m;
-    msgs.append(p);
-    msgs.scrollTop = 1e5;
-  }, 600 + i * 1500));
+  const run = ++chatRun, wait = ms => new Promise(f => setTimeout(f, ms));
+  (async () => {
+    await wait(600);
+    for (const m of txt('chat').split('\n').filter(x => x.trim())) {
+      for (const c of m) { if (run !== chatRun) return; typing.textContent += c; await wait(45); }
+      await wait(350);
+      if (run !== chatRun) return;
+      typing.textContent = '';
+      const p = document.createElement('p');
+      p.textContent = m; msgs.append(p); msgs.scrollTop = 1e5;
+      await wait(500);
+    }
+  })();
 }
+function restartChat() {
+  chatRun++; chatted = false; msgs.innerHTML = typing.textContent = '';
+  if (phone.classList.contains('in')) chat();
+}
+function balloons() {
+  const s = txt('title');
+  if (bal.dataset.s === s) return;
+  bal.dataset.s = s; bal.textContent = '';
+  let i = 0;
+  for (const word of s.split(/\s+/)) {
+    const w = document.createElement('span');
+    // বাংলা যুক্তাক্ষর যেন না ভাঙে, তাই পুরো শব্দ
+    for (const c of /[\u0980-\u09FF]/.test(word) ? [word] : word) {
+      const b = document.createElement('b');
+      b.textContent = c; b.style.animationDelay = `-${i++ * .4}s`; w.append(b);
+    }
+    bal.append(w);
+  }
+}
+function countUp() {
+  const el = document.querySelector('#hero .big'), n = +txt('num');
+  if (!n) return;
+  let v = Math.max(0, n - 27);
+  el.innerText = v;
+  const t = setInterval(() => { el.innerText = ++v; if (v >= n) clearInterval(t); }, 130);
+}
+const fit = () => strip.style.scale = Math.min(2.2, innerWidth / 380);
+addEventListener('resize', fit); fit();
 const io = new IntersectionObserver(list => list.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in');
@@ -382,8 +520,8 @@ login.onsubmit = async ev => {
     err.textContent = auth ? help[e.code] || 'ঢোকা যায়নি (' + e.code + ')' : 'Firebase লোড হয়নি। হোস্ট করা লিংকে খুলুন।';
     return;
   }
-  const v = (await ref.get().catch(() => null))?.val() || {};
-  data = {t:{...v.ny}, img:{...v.img}};
+  const [t, img] = await Promise.all(['ny', 'img'].map(k => ref.child(k).get().then(s => s.val()).catch(() => null)));
+  data = {t:{...t}, img:{...img}};
   editing = true;
   login.hidden = gear.hidden = gate.hidden = true;
   bar.hidden = false;
@@ -417,13 +555,7 @@ document.addEventListener('click', e => {
   }
 });
 pop.onclick = () => pop.hidden = true;
-langs.onclick = e => {
-  const l = e.target.dataset.l;
-  if (!l || l === L) return;
-  L = l; apply(); tick();
-  chatRun++; chatted = false; msgs.innerHTML = '';
-  if (phone.classList.contains('in')) chat();
-};
+langs.onclick = () => { L = L === 'ru' ? 'bn' : 'ru'; apply(); tick(); restartChat(); };
 
 file.onchange = () => {
   const f = file.files[0], key = slot;
@@ -459,6 +591,30 @@ save.onclick = async () => {
     save.textContent = '❌ সেভ হয়নি, Rules দেখুন';
   }
   setTimeout(() => save.textContent = '💾 Save', 3000);
+};
+const myLink = () => location.href.split(/[?#]/)[0] + (pid ? '?p=' + pid : '');
+async function copyLink() {
+  try { await navigator.clipboard.writeText(myLink()); alert('লিঙ্ক কপি হয়েছে:\n' + myLink()); }
+  catch (e) { prompt('এই লিঙ্কটা কপি করুন:', myLink()); }
+}
+linkBtn.onclick = copyLink;
+// স্ক্রিনে যা আছে তার আলাদা কপি বানিয়ে নতুন লিঙ্ক দেয়
+newBtn.onclick = async () => {
+  const who = (prompt('কার জন্য? নাম লিখুন (পেজে এই নাম দেখাবে)', txt('name')) || '').trim();
+  if (!who) return;
+  const slug = who.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'p';
+  const id = slug + '-' + Math.random().toString(36).slice(2, 6);
+  const copy = {...data.t, name: who, magName: who};
+  newBtn.textContent = 'তৈরি হচ্ছে…';
+  try {
+    const next = db.ref('site/p/' + id);
+    await next.set({ny: copy, img: data.img});
+    pid = id; ref = next; data.t = copy; dirty = {};
+    history.replaceState(null, '', '?p=' + id);
+    apply();
+    await copyLink();
+  } catch (e) { alert('লিঙ্ক তৈরি হয়নি। Firebase-এর Rules দেখুন।'); }
+  newBtn.textContent = '➕ নতুন লিঙ্ক';
 };
 exit.onclick = () => location.reload();
 </script>
