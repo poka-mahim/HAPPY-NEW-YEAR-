@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сюрприз для тебя ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri',sans-serif;background:#fdf7fa;color:#2b1225;text-align:center;overflow-x:hidden}
+h1,h2,.serif{font-family:'Playfair Display','Hind Siliguri',serif}
+[hidden]{display:none!important}
+button,input{font:inherit;padding:10px 14px;border-radius:12px;border:0;touch-action:manipulation}
+button{background:#f4c35a;color:#1b0b18;cursor:pointer}
+section{position:relative;min-height:100vh;padding:56px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+[data-t]{white-space:pre-line}
+[data-img]{background:#e4d3dd center/cover;position:relative}
+.rv{opacity:0;translate:0 40px;transition:opacity .9s,translate .9s}
+.rv.in{opacity:1;translate:0 0}
+
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#fff;transition:visibility 0s 2s}
+#gate i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#4d0418,#b01341 24px,#4d0418 48px);transition:transform 1.8s ease-in-out}
+#gate i:nth-child(1){left:0}
+#gate i:nth-child(2){right:0}
+#gate>:not(i){position:relative;text-shadow:0 2px 8px #000}
+#gate.open{visibility:hidden}
+#gate.open i:nth-child(1){transform:translateX(-100%)}
+#gate.open i:nth-child(2){transform:translateX(100%)}
+#gate.open>:not(i){opacity:0;transition:opacity .4s}
+#cd{display:flex;gap:8px}
+#cd div{background:#0008;border-radius:14px;padding:10px;min-width:70px}
+#cd b{display:block;font-size:30px}
+
+#hero{background:#1b0b18;color:#fff}
+#hero .bg{position:absolute;inset:0;opacity:.45;background-color:transparent}
+#hero>:not(.bg){position:relative}
+.big{font-size:min(34vw,170px);line-height:1;color:#f4c35a}
+.go .big,.go #hero h1{animation:pop 1.4s .8s both}
+h1{font-size:40px}
+.player{display:flex;gap:12px;align-items:center;background:#fff2;border-radius:40px;padding:8px 20px 8px 8px}
+
+#strip{position:relative;width:360px;height:240px;flex:none}
+.f{position:absolute;left:0;top:0;width:32px;height:32px;border:2px solid #fff;box-shadow:0 2px 6px #0005;filter:grayscale(1);offset-path:path('M-50 200C40 200 240 185 240 90S120 0 120 90S250 200 420 60');animation:run 18s linear infinite}
+.f[data-img]{position:absolute}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:420px}
+#reelEdit{display:none}
+.ph{width:100%;aspect-ratio:1}
+.pola{background:#fff;padding:8px 8px 10px;box-shadow:0 10px 22px #5a1a4426;rotate:-3deg;cursor:pointer;position:relative}
+.pola:nth-child(even){rotate:3deg}
+.pola::before{content:'📌';position:absolute;top:-14px;right:-4px;z-index:3}
+.note{display:none;font-size:13px;color:#7a4a6a}
+
+#mag{background:#2a0f24}
+.cover{width:min(300px,86vw);aspect-ratio:3/4;background-color:#7b2d5b;color:#fff;text-shadow:0 2px 10px #000a;display:flex;flex-direction:column;justify-content:space-between;padding:18px;box-shadow:0 20px 50px #0008}
+.cover b{font-size:50px;line-height:1.1;overflow-wrap:anywhere}
+.tall{width:min(260px,80vw);aspect-ratio:3/4;border-radius:140px 140px 8px 8px}
+#sun{padding:0}
+.full{position:absolute;inset:0;animation:zoom 12s ease-in-out infinite alternate}
+.lan{transform-origin:top center;animation:swing 3s ease-in-out infinite alternate}
+.lan u{display:block;margin:auto;width:110px;height:140px;background:#1b0b18;clip-path:polygon(0 0,12% 0,50% 88%,88% 0,100% 0,56% 100%,44% 100%)}
+.card{width:220px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 14px 30px #0003}
+
+#chat{background:linear-gradient(140deg,#b01341,#3d3f9e)}
+.phone{width:min(310px,88vw);height:560px;background:#130d18;color:#fff;border:7px solid #000;border-radius:38px;display:flex;flex-direction:column;padding:18px 14px;text-align:left}
+#msgs,#raw{flex:1;overflow:auto;margin-top:12px}
+#msgs p{margin:10px 0 0 auto;width:fit-content;max-width:88%;background:#ffa766;color:#2b1225;padding:8px 13px;border-radius:18px 18px 4px 18px;animation:pop .4s both}
+#raw{display:none}
+
+#pop{position:fixed;inset:0;z-index:30;background:#000c;color:#fff;display:flex;align-items:center;justify-content:center;padding:32px;font-size:20px;white-space:pre-line}
+s{position:fixed;top:-14px;width:8px;height:13px;z-index:25;pointer-events:none;animation:fall 3.5s linear forwards}
+#gear{position:fixed;right:12px;bottom:12px;width:44px;height:44px;padding:0;border-radius:50%;z-index:35;opacity:.55}
+#login{position:fixed;inset:0;z-index:40;background:#1b0b18f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1b0b18;color:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:13px}
+
+.edit{padding-bottom:170px}
+.edit [data-t]{outline:2px dashed #e89a00;min-width:50px;min-height:1.3em;cursor:text}
+.edit [data-img]{cursor:pointer}
+.edit [data-img]::after{content:'＋';position:absolute;top:50%;left:50%;translate:-50% -50%;width:42px;height:42px;border-radius:50%;background:#f4c35a;color:#000;text-shadow:none;font:600 26px/42px sans-serif;text-align:center;z-index:2}
+.edit #hero .bg::after{top:36px}
+.edit #strip,.edit #msgs{display:none}
+.edit #reelEdit{display:grid}
+.edit #raw,.edit .note{display:block}
+.edit .full,.edit .lan{animation:none}
+
+@keyframes run{to{offset-distance:100%}}
+@keyframes pop{from{scale:.3;opacity:0}}
+@keyframes swing{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes zoom{to{scale:1.15}}
+@keyframes fall{to{translate:0 110vh;rotate:720deg}}
+@media(prefers-reduced-motion:reduce){.f,.lan,.full{animation-play-state:paused}}
+
+/* নিউ ইয়ার থিম */
+body{font-family:'Nunito','Hind Siliguri',sans-serif;background:#eef4fb;color:#0d1c3d}
+[data-img]{background-color:#cfdcec}
+.cover{background-color:#123a66}
+#gate i{background:repeating-linear-gradient(90deg,#040a1f,#14336b 24px,#040a1f 48px)}
+#gate{gap:12px;padding:62px 12px 20px}
+#gate .big{font-size:min(30vw,150px);text-shadow:none;filter:drop-shadow(0 4px 14px #f4c35a77)}
+#gate h1{font-size:clamp(28px,8vw,46px);line-height:1.2}
+#gate .who{color:#ffd97a;font-size:36px;letter-spacing:.1em}
+#gateTitle{font:400 16px 'Nunito','Hind Siliguri',sans-serif}
+#cd div{background:#ffffff14;border:1px solid #f4c35a88}
+#gate #openBtn{overflow:hidden;font-size:21px;font-weight:700;padding:16px 36px;border-radius:50px;text-shadow:none;background:linear-gradient(120deg,#ffe29a,#f4a93a);animation:glow 1.2s ease-in-out infinite alternate}
+#openBtn::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fffd,transparent);transform:skewX(-20deg);animation:shine 1.8s infinite}
+.big{font-weight:700;background:linear-gradient(100deg,#f4c35a 35%,#fff7da 50%,#f4c35a 65%) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3s linear infinite}
+.go .big{animation:pop 1.4s .8s both,gold 3s linear infinite}
+#hero{background:radial-gradient(circle at 50% 15%,#1d4089,#07112b 70%)}
+#mag{background:#0b1a3a}
+#wish{background:linear-gradient(#07112b,#14336b);color:#fff}
+#chat{background:linear-gradient(140deg,#14336b,#1d5c4f)}
+#login{background:#07112bf2}
+#bar{background:#07112b}
+.lan u{background:#b3243b}
+.pola{box-shadow:0 10px 22px #14336b33}
+.pola::before{content:'🎄'}
+.note{color:#3b5b8a}
+#msgs p{background:#ffd97a}
+#langs{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:36;display:flex;gap:4px;padding:4px;border-radius:30px;background:#000a}
+#langs button{padding:5px 12px;font-size:13px;border-radius:20px;background:none;color:#fff}
+#langs button.on{background:#f4c35a;color:#1b0b18}
+.sn{position:fixed;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px #9cc7ff;opacity:.8;z-index:25;pointer-events:none;animation:fall linear infinite}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;z-index:26;pointer-events:none}
+@keyframes glow{from{box-shadow:0 0 6px #f4c35a}to{box-shadow:0 0 22px 7px #f4c35a,0 0 55px 18px #f4c35a66}}
+@keyframes shine{to{left:130%}}
+@keyframes gold{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sn{display:none}.big,#openBtn::after{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <i></i><i></i>
+  <div class="big serif" data-t="num"></div>
+  <h1 data-t="title"></h1>
+  <h2 class="who" data-t="name"></h2>
+  <h2 id="gateTitle"></h2>
+  <div id="cd"></div>
+  <button id="openBtn" hidden>🎁 Открыть подарок</button>
+</div>
+<div id="langs"><button data-l="ru">Русский</button><button data-l="bn">বাংলা</button></div>
+
+<section id="hero">
+  <div class="bg" data-img="hero"></div>
+  <div class="big serif" data-t="num"></div>
+  <h1 data-t="title"></h1>
+  <h2 data-t="name"></h2>
+  <div class="player"><button id="play">▶</button><span data-t="song"></span></div>
+</section>
+
+<section id="reel">
+  <h2 data-t="reelTitle"></h2>
+  <div id="strip"></div>
+  <div class="grid" id="reelEdit"></div>
+</section>
+
+<section id="wall">
+  <h2 data-t="wallTitle"></h2>
+  <div class="grid" id="polas"></div>
+</section>
+
+<section id="mag">
+  <div class="cover rv" data-img="mag"><b class="serif" data-t="magName"></b><span data-t="magLine"></span></div>
+</section>
+
+<section id="mem">
+  <h2 data-t="memTitle"></h2>
+  <div class="tall rv" data-img="about"></div>
+  <p class="rv" data-t="about"></p>
+  <div class="grid" id="mems"></div>
+</section>
+
+<section id="sun"><div class="full" data-img="sun"></div></section>
+
+<section id="wish">
+  <h1 data-t="wishTitle"></h1>
+  <p class="rv" data-t="wish"></p>
+</section>
+
+<section id="idc">
+  <div class="lan"><u></u>
+    <div class="card"><div class="ph" data-img="card"></div><h2 data-t="name"></h2><span data-t="cardLine"></span></div>
+  </div>
+</section>
+
+<section id="chat">
+  <div class="phone rv" id="phone">
+    <b>💌 <span data-t="name"></span></b>
+    <div id="msgs"></div>
+    <div id="raw" data-t="chat"></div>
+  </div>
+</section>
+
+<div id="pop" hidden></div>
+<button id="gear" aria-label="Admin">⚙</button>
+
+<form id="login" hidden>
+  <h2>অ্যাডমিন প্যানেল</h2>
+  <input type="password" id="pw" placeholder="পাসওয়ার্ড" required>
+  <button>ঢুকুন</button>
+  <button type="button" id="cancel">বন্ধ করুন</button>
+  <small id="err"></small>
+</form>
+
+<div id="bar" hidden>
+  <label>খোলার সময় (মস্কো) <input type="datetime-local" id="target"></label>
+  <button id="songBtn">🎵 গান দিন</button>
+  <button id="save">💾 Save</button>
+  <button id="exit">বের হোন</button>
+</div>
+<input type="file" id="file" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+<script>
+const ADMIN_EMAIL = 'mdmahimmadbor016618@gmail.com';
+let db, auth, ref;
+try {
+firebase.initializeApp({
+  apiKey: "AIzaSyDN3RCutYGoy1aYBseLb-NTKj1O5ShqEWk",
+  authDomain: "tkvairal-66d70.firebaseapp.com",
+  databaseURL: "https://tkvairal-66d70-default-rtdb.firebaseio.com",
+  projectId: "tkvairal-66d70",
+  storageBucket: "tkvairal-66d70.firebasestorage.app",
+  messagingSenderId: "39454146167",
+  appId: "1:39454146167:web:982f84af13e734f2f65072"
+});
+db = firebase.database(); ref = db.ref('site'); auth = firebase.auth();
+auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+} catch (e) { console.warn('Firebase load failed', e); }
+
+const $$ = q => document.querySelectorAll(q);
+const fill = (el, n, fn) => el.innerHTML = Array.from({length:n}, (_, i) => fn(i + 1)).join('');
+
+// ডিফল্ট লেখা (অ্যাডমিন প্যানেল থেকে বদলানো যাবে)
+const bn = {
+  target:'2027-01-01T00:00+03:00', num:'2027', title:'শুভ নতুন বছর', name:'VARIYA', song:'নতুন বছরের গান',
+  reelTitle:'আমাদের মুহূর্তগুলো', wallTitle:'স্মৃতির দেয়াল', magName:'VARIYA', magLine:'নিউ ইয়ার বিশেষ সংখ্যা',
+  memTitle:'প্রিয় স্মৃতি', about:'তোমার সম্পর্কে কিছু সুন্দর কথা।', wishTitle:'শুভ নতুন বছর!',
+  wish:'নতুন বছর তোমার জন্য হাসি, আনন্দ আর নতুন স্বপ্ন নিয়ে আসুক।', cardLine:'নিউ ইয়ার VIP 🎄',
+  chat:'শুভ নতুন বছর! 🎉\n২০২৭ সাল অনেক ভালো কাটুক।\nসবসময় হাসিখুশি থেকো 😊',
+  tab:'তোমার জন্য সারপ্রাইজ ✨', gate:'✨ মস্কোর সময়ে নতুন বছর আসতে বাকি', gateDone:'🎉 নতুন বছর এসে গেছে!',
+  btn:'🎁 উপহার খোলো', units:['দিন','ঘণ্টা','মিনিট','সেকেন্ড']
+};
+const ru = {...bn,
+  title:'С Новым годом', song:'Новогодняя песня', reelTitle:'Наши моменты', wallTitle:'Стена воспоминаний',
+  magLine:'Новогодний выпуск', memTitle:'Любимые воспоминания', about:'Несколько тёплых слов о тебе.',
+  wishTitle:'С Новым годом!', wish:'Пусть новый год принесёт тебе улыбки, радость и новые мечты.', cardLine:'VIP-гость новогодней ночи 🎄',
+  chat:'С Новым годом! 🎉\nПусть 2027 год будет прекрасным.\nУлыбайся почаще 😊',
+  tab:'Сюрприз для тебя ✨', gate:'✨ До Нового года по московскому времени', gateDone:'🎉 Новый год наступил!',
+  btn:'🎁 Открыть подарок', units:['дн.','ч.','мин.','сек.']
+};
+for (let i = 1; i <= 6; i++) { bn['c'+i] = 'মুহূর্ত ' + i; bn['n'+i] = 'এই ছবি নিয়ে একটা নোট।'; ru['c'+i] = 'Момент ' + i; ru['n'+i] = 'Заметка об этом фото.'; }
+for (let i = 1; i <= 4; i++) { bn['mc'+i] = 'স্মৃতি ' + i; ru['mc'+i] = 'Воспоминание ' + i; }
+let L = 'ru';
+const txt = k => data.t[k] ?? (L === 'ru' ? ru : bn)[k] ?? '';
+
+fill(polas, 6, i => `<figure class="pola rv" data-i="${i}"><div class="ph" data-img="p${i}"></div><figcaption data-t="c${i}"></figcaption><p class="note" data-t="n${i}"></p></figure>`);
+fill(mems, 4, i => `<div class="rv"><div class="ph" data-img="m${i}"></div><small data-t="mc${i}"></small></div>`);
+fill(reelEdit, 6, i => `<div class="ph" data-img="r${i}"></div>`);
+fill(strip, 22, i => `<i class="f" data-img="r${(i-1)%6+1}" style="animation-delay:-${i*18/22}s"></i>`);
+
+let data = {t:{}, img:{}}, dirty = {}, editing = false, loaded = false, offset = 0, song = '', chatted = false, slot;
+const au = new Audio(); au.loop = true;
+
+function apply() {
+  $$('[data-t]').forEach(e => e.innerText = txt(e.dataset.t));
+  $$('[data-img]').forEach(e => { const u = data.img[e.dataset.img]; e.style.backgroundImage = u ? `url("${u}")` : ''; });
+  target.value = txt('target').slice(0, 16);
+  gateTitle.textContent = txt('gate'); openBtn.textContent = txt('btn');
+  document.title = txt('tab'); document.documentElement.lang = L;
+  $$('#langs button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  if (data.img.audio && data.img.audio !== song) au.src = song = data.img.audio;
+}
+apply();
+
+if (ref) {
+  ref.on('value', s => {
+    loaded = true;
+    if (editing) return;
+    const v = s.val() || {};
+    data = {t:{...v.ny}, img:{...v.img}};
+    apply();
+  }, () => loaded = true);
+  db.ref('.info/serverTimeOffset').on('value', s => offset = s.val() || 0);
+} else loaded = true;
+setTimeout(() => loaded = true, 6000);
+
+// কাউন্টডাউন: সার্ভারের সময় অনুযায়ী
+document.body.style.overflow = 'hidden';
+function tick() {
+  const left = Date.parse(txt('target')) - (Date.now() + offset);
+  const done = left <= 0;
+  cd.hidden = done;
+  gateTitle.textContent = txt(done ? 'gateDone' : 'gate');
+  openBtn.hidden = !(done && loaded);
+  if (done) return;
+  const s = Math.ceil(left / 1000);
+  cd.innerHTML = [s/86400, s/3600%24, s/60%60, s%60]
+    .map((v, i) => `<div><b>${Math.floor(v)}</b>${txt('units')[i]}</div>`).join('');
+}
+tick(); setInterval(tick, 250);
+
+function party() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('s');
+    c.style.cssText = `left:${Math.random()*100}vw;background:hsl(${Math.random()*360},90%,65%);animation-delay:${Math.random()*3}s`;
+    document.body.append(c);
+    setTimeout(() => c.remove(), 7000);
+  }
+}
+// তুষার আর আতশবাজি
+for (let i = 0; i < 35; i++) {
+  const f = document.createElement('em'), z = 3 + Math.random() * 4;
+  f.className = 'sn';
+  f.style.cssText = `left:${Math.random()*100}vw;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
+  document.body.append(f);
+}
+function firework() {
+  const x = 10 + Math.random()*80, y = 10 + Math.random()*45, h = Math.random()*360;
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('em'), a = i / 28 * 6.283, r = 60 + Math.random()*60;
+    p.className = 'spark';
+    p.style.cssText = `left:${x}vw;top:${y}vh;color:hsl(${h},95%,65%)`;
+    document.body.append(p);
+    p.animate([{transform:'translate(0,0)', opacity:1}, {transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`, opacity:0}],
+      {duration:1400, easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish = () => p.remove();
+  }
+}
+openBtn.onclick = () => {
+  for (let k = 0; k < 10; k++) setTimeout(firework, 1000 + k * 450);
+  gate.classList.add('open');
+  document.body.classList.add('go');
+  document.body.style.overflow = '';
+  au.play().catch(() => {});
+  party();
+};
+play.onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+au.onplay = () => play.textContent = '❚❚';
+au.onpause = () => play.textContent = '▶';
+
+let chatRun = 0;
+function chat() {
+  if (chatted || editing) return;
+  chatted = true;
+  const run = ++chatRun;
+  txt('chat').split('\n').filter(x => x.trim()).forEach((m, i) => setTimeout(() => {
+    if (run !== chatRun) return;
+    const p = document.createElement('p');
+    p.textContent = m;
+    msgs.append(p);
+    msgs.scrollTop = 1e5;
+  }, 600 + i * 1500));
+}
+const io = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (e.target.id === 'phone') chat();
+}), {threshold:.2});
+$$('.rv').forEach(e => io.observe(e));
+
+// অ্যাডমিন: ⚙ বাটনে ৫ বার চাপ
+let taps = 0, timer;
+gear.onclick = () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => taps = 0, 2000);
+  if (++taps >= 5) { taps = 0; login.hidden = false; }
+};
+cancel.onclick = () => login.hidden = true;
+login.onsubmit = async ev => {
+  ev.preventDefault();
+  err.textContent = 'যাচাই হচ্ছে…';
+  try {
+    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pw.value);
+  } catch (e) {
+    const help = {
+      'auth/configuration-not-found':'Firebase-এ Authentication চালু করা হয়নি।',
+      'auth/operation-not-allowed':'Authentication-এ Email/Password চালু করুন।',
+      'auth/invalid-credential':'পাসওয়ার্ড ভুল, অথবা Authentication-এ এই জিমেইল যোগ করা হয়নি।',
+      'auth/network-request-failed':'Firebase-এ সংযোগ হচ্ছে না। হোস্ট করা লিংকে খুলুন।'
+    };
+    err.textContent = auth ? help[e.code] || 'ঢোকা যায়নি (' + e.code + ')' : 'Firebase লোড হয়নি। হোস্ট করা লিংকে খুলুন।';
+    return;
+  }
+  const v = (await ref.get().catch(() => null))?.val() || {};
+  data = {t:{...v.ny}, img:{...v.img}};
+  editing = true;
+  login.hidden = gear.hidden = gate.hidden = true;
+  bar.hidden = false;
+  au.pause();
+  document.body.style.overflow = '';
+  document.body.classList.add('edit');
+  $$('[data-t]').forEach(e => e.contentEditable = true);
+  $$('.rv').forEach(e => e.classList.add('in'));
+  apply();
+};
+
+function change(group, key, value) {
+  data[group][key] = value;
+  dirty[(group === 't' ? 'ny' : group) + '/' + key] = value;
+}
+document.addEventListener('input', e => {
+  const k = e.target.dataset.t;
+  if (k) change('t', k, e.target.innerText);
+});
+target.onchange = () => { if (target.value) change('t', 'target', target.value + '+03:00'); };
+
+function pick(key, type) { slot = key; file.accept = type; file.value = ''; file.click(); }
+songBtn.onclick = () => pick('audio', 'audio/*');
+document.addEventListener('click', e => {
+  if (editing) {
+    const box = e.target.closest('[data-img]');
+    if (box && !e.target.closest('[data-t]')) pick(box.dataset.img, 'image/*');
+  } else {
+    const p = e.target.closest('.pola');
+    if (p) { pop.textContent = txt('n' + p.dataset.i); pop.hidden = false; }
+  }
+});
+pop.onclick = () => pop.hidden = true;
+langs.onclick = e => {
+  const l = e.target.dataset.l;
+  if (!l || l === L) return;
+  L = l; apply(); tick();
+  chatRun++; chatted = false; msgs.innerHTML = '';
+  if (phone.classList.contains('in')) chat();
+};
+
+file.onchange = () => {
+  const f = file.files[0], key = slot;
+  if (!f) return;
+  if (key === 'audio' && f.size > 3e6) return alert('গানের ফাইল ৩ MB-র ছোট হতে হবে');
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (key === 'audio') { change('img', key, reader.result); apply(); return; }
+    const im = new Image();
+    im.onload = () => {
+      // ছবি ছোট করে ডেটাবেজে রাখা হয়
+      const k = Math.min(1, 900 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = im.width * k; c.height = im.height * k;
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      change('img', key, c.toDataURL('image/jpeg', .75));
+      apply();
+    };
+    im.onerror = () => alert('এই ছবিটা খোলা যায়নি, JPG বা PNG দিন');
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+};
+
+save.onclick = async () => {
+  save.textContent = 'সেভ হচ্ছে…';
+  try {
+    const sending = {...dirty};
+    await ref.update(sending);
+    for (const k in sending) if (dirty[k] === sending[k]) delete dirty[k];
+    save.textContent = '✅ সেভ হয়েছে';
+  } catch (e) {
+    save.textContent = '❌ সেভ হয়নি, Rules দেখুন';
+  }
+  setTimeout(() => save.textContent = '💾 Save', 3000);
+};
+exit.onclick = () => location.reload();
+</script>
+</body>
+</html>
