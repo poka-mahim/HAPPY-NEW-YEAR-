@@ -40,7 +40,7 @@ h1{font-size:40px}
 .player{display:flex;gap:12px;align-items:center;background:#fff2;border-radius:40px;padding:8px 20px 8px 8px}
 
 #strip{position:relative;width:360px;height:240px;flex:none}
-.f{position:absolute;left:0;top:0;width:32px;height:32px;border:2px solid #fff;box-shadow:0 2px 6px #0005;filter:grayscale(1);offset-path:path('M-50 200C40 200 240 185 240 90S120 0 120 90S250 200 420 60');animation:run 18s linear infinite}
+.f{position:absolute;left:0;top:0;width:32px;height:32px;border:2px solid #fff;box-shadow:0 2px 6px #0005;filter:grayscale(var(--g,1));offset-path:path('M-50 200C40 200 240 185 240 90S120 0 120 90S250 200 420 60');animation:run 18s linear infinite}
 .f[data-img]{position:absolute}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:420px}
 #reelEdit{display:none}
@@ -271,7 +271,7 @@ html[lang=bn] .st::after{content:'iMessage · অনলাইন'}
 
 <div id="bar" hidden>
   <b id="curLink" style="width:100%"></b>
-  <label>খোলার সময় (মস্কো) <input type="datetime-local" id="target"></label>
+  <label>খোলার সময় (বাংলাদেশ) <input type="datetime-local" id="target"></label>
   <button id="songBtn">🎵 গান দিন</button>
   <button id="save">💾 Save</button>
   <button id="newBtn">➕ নতুন লিঙ্ক</button>
@@ -369,7 +369,8 @@ const au = new Audio(); au.loop = true;
 function apply() {
   $$('[data-t]').forEach(e => e.innerText = txt(e.dataset.t));
   $$('[data-img]').forEach(e => { const u = data.img[e.dataset.img]; e.style.backgroundImage = u ? `url("${u}")` : ''; });
-  target.value = txt('target').slice(0, 16);
+  const at = Date.parse(txt('target'));
+  target.value = at ? new Date(at + 216e5).toISOString().slice(0, 16) : ''; // বাংলাদেশ সময় (UTC+6)
   gateTitle.textContent = txt('gate'); openBtn.textContent = txt('btn');
   curLink.textContent = 'এডিট করছেন: ' + (pid ? txt('name') + '-এর লিঙ্ক' : 'মূল পেজ');
   document.title = txt('tab'); document.documentElement.lang = L;
@@ -435,6 +436,7 @@ function firework() {
 openBtn.onclick = () => {
   for (let k = 0; k < 10; k++) setTimeout(firework, 1000 + k * 450);
   gate.classList.add('open');
+  gear.hidden = true;
   document.body.classList.add('go');
   document.body.style.overflow = '';
   au.play().catch(() => {});
@@ -490,6 +492,12 @@ function countUp() {
 }
 const fit = () => strip.style.scale = Math.min(2.2, innerWidth / 380);
 addEventListener('resize', fit); fit();
+// স্ক্রল করলে দড়ির ছবিগুলো সাদা-কালো থেকে রঙিন হয়
+addEventListener('scroll', () => {
+  const b = strip.getBoundingClientRect(), mid = b.top + b.height / 2;
+  const done = Math.min(1, Math.max(0, (innerHeight * .85 - mid) / (innerHeight * .5)));
+  strip.style.setProperty('--g', 1 - done);
+}, {passive: true});
 const io = new IntersectionObserver(list => list.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in');
@@ -541,7 +549,7 @@ document.addEventListener('input', e => {
   const k = e.target.dataset.t;
   if (k) change('t', k, e.target.innerText);
 });
-target.onchange = () => { if (target.value) change('t', 'target', target.value + '+03:00'); };
+target.onchange = () => { if (target.value) change('t', 'target', target.value + '+06:00'); };
 
 function pick(key, type) { slot = key; file.accept = type; file.value = ''; file.click(); }
 songBtn.onclick = () => pick('audio', 'audio/*');
